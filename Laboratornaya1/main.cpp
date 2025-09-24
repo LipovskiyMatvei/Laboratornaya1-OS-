@@ -52,11 +52,11 @@ int main() {
  
 	string creatorCmdLine = "Creator.exe " + binaryFileName + " " + to_string(recordCount);
 
-	STARTUPINFO siCreator; // Информация о внешнем виде окна (для консоли не важно)
-	PROCESS_INFORMATION piCreator; // Сюда система запишет данные о созданном процессе
+	STARTUPINFO siCreator; 
+	PROCESS_INFORMATION piCreator; 
 
 	ZeroMemory(&siCreator, sizeof(siCreator));
-	siCreator.cb = sizeof(siCreator); // Обязательно указываем размер структуры
+	siCreator.cb = sizeof(siCreator); 
 	ZeroMemory(&piCreator, sizeof(piCreator));
 
 	if (!CreateProcess(NULL, &creatorCmdLine[0], NULL, NULL, FALSE, 0, NULL, NULL, &siCreator, &piCreator)) {
